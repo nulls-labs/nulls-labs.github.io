@@ -108,7 +108,29 @@
   #funciones .panel > img.frame__img, #atajos .panel > img.frame__img { object-fit: cover; }
   @media (min-width: 1024px) and (max-width: 1279px) { #funciones { --h: 2; } }
   @media (min-width: 640px) and (max-width: 1279px) { #atajos { --h: 2; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #preguntas { --h: 2; } }
   @media (max-width: 639px) { #funciones .panel, #atajos .panel { --p-h: 170px; } }
+  /* el anuncio: los datos de Nulls bajo el texto */
+  .anuncio__datos { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s-6); padding-top: var(--s-6); border-top: 1px solid color-mix(in oklab, var(--p-ink) 12%, transparent); }
+  .anuncio__datos dt { color: var(--p-muted); font-size: var(--t-small); }
+  .anuncio__datos .t-stat { color: #38d9f5; }
+  /* la ficha de cada modelo */
+  .ficha { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin: var(--s-4) 0 0; padding-top: var(--s-4); border-top: 1px solid color-mix(in oklab, var(--p-ink) 12%, transparent); }
+  .ficha dt { font-size: 12px; color: var(--p-muted); }
+  .ficha dd { margin: 2px 0 0; font-size: var(--t-small); font-weight: 500; }
+  /* más funciones, en una fila */
+  .extras { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .extras li { display: grid; gap: 4px; padding: var(--s-4) var(--s-5); border: 1px solid color-mix(in oklab, var(--p-ink) 12%, transparent); border-radius: var(--r-lg); background: var(--p-surface); }
+  .extras b { font-weight: 500; }
+  .extras span { font-size: var(--t-small); color: var(--p-muted); }
+  @media (max-width: 1023px) { .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .extras { grid-template-columns: minmax(0, 1fr); } }
+  /* los requisitos junto a las preguntas */
+  .requisitos { margin-top: var(--s-6); padding: var(--s-5); border: 1px solid color-mix(in oklab, var(--p-ink) 12%, transparent); border-radius: var(--r-lg); background: var(--p-surface); }
+  .requisitos h3 { font-size: var(--t-body); font-weight: 500; margin: 0 0 var(--s-4); }
+  /* las preguntas: más juntas en pantallas anchas, más aire en el celular */
+  @media (min-width: 1280px) { #preguntas .faq > .faq__item { padding: var(--s-4) 0; } #preguntas .faq > .faq__item:first-child { padding-top: 0; } #funciones .panel { --p-h: 248px; } }
+  @media (max-width: 639px) { #preguntas .faq > .faq__item { padding: 25px 0; } #preguntas .faq > .faq__item:first-child { padding-top: 0; } }
   /* cómo instalar: las capturas enteras */
   #instalar .mo-pc__visual img { object-fit: contain; background: var(--p-surface); }
   @media (max-width: 639px) { main > #instalar[data-moment]:not(.is-live) { height: 200svh; } }
@@ -256,10 +278,10 @@
         <h2 id="modelos-h">La familia de modelos Nulls. <span class="muted">De 0,8 a 9 mil millones de parámetros.</span></h2>
       </div>
       <div class="grid modelos">
-        <article class="tile span-3"><div class="tile__img"><img src="img/emblema-gravity.png" alt="El emblema de Gravity: un planeta con su órbita" width="400" height="400"></div><h3 class="t-card">Gravity, el modelo al instante</h3><p>0,8 mil millones de parámetros. Saludos, dudas cortas y respuestas rápidas.</p></article>
-        <article class="tile span-3"><div class="tile__img"><img src="img/emblema-extreme.png" alt="El emblema de Extreme: un rayo" width="400" height="400" loading="lazy"></div><h3 class="t-card">Extreme, el modelo equilibrado</h3><p>2 mil millones de parámetros. Recetas, resúmenes de archivos y el día a día.</p></article>
-        <article class="tile span-3"><div class="tile__img"><img src="img/emblema-vortex.png" alt="El emblema de Vortex: una espiral" width="400" height="400" loading="lazy"></div><h3 class="t-card">Vortex, el modelo que explica</h3><p>4 mil millones de parámetros. Los «por qué» y los «cómo», con ejemplos.</p></article>
-        <article class="tile span-3"><div class="tile__img"><img src="img/emblema-omega.png" alt="El emblema de Omega: la letra omega" width="400" height="400" loading="lazy"></div><h3 class="t-card">Omega, el modelo más capaz</h3><p>9 mil millones de parámetros. Código con Aleph Code y problemas largos.</p></article>
+        <article class="tile span-3"><div class="tile__img"><img src="img/emblema-gravity.png" alt="El emblema de Gravity: un planeta con su órbita" width="400" height="400"></div><h3 class="t-card">Gravity, el modelo al instante</h3><p>0,8 mil millones de parámetros. Saludos, dudas cortas y respuestas rápidas.</p><dl class="ficha"><div><dt>Velocidad</dt><dd>La más rápida</dd></div><div><dt>Tamaño</dt><dd>0,5 GB</dd></div></dl></article>
+        <article class="tile span-3"><div class="tile__img"><img src="img/emblema-extreme.png" alt="El emblema de Extreme: un rayo" width="400" height="400" loading="lazy"></div><h3 class="t-card">Extreme, el modelo equilibrado</h3><p>2 mil millones de parámetros. Recetas, resúmenes de archivos y el día a día.</p><dl class="ficha"><div><dt>Velocidad</dt><dd>Rápida</dd></div><div><dt>Tamaño</dt><dd>1,2 GB</dd></div></dl></article>
+        <article class="tile span-3"><div class="tile__img"><img src="img/emblema-vortex.png" alt="El emblema de Vortex: una espiral" width="400" height="400" loading="lazy"></div><h3 class="t-card">Vortex, el modelo que explica</h3><p>4 mil millones de parámetros. Los «por qué» y los «cómo», con ejemplos.</p><dl class="ficha"><div><dt>Velocidad</dt><dd>Media</dd></div><div><dt>Tamaño</dt><dd>2,6 GB</dd></div></dl></article>
+        <article class="tile span-3"><div class="tile__img"><img src="img/emblema-omega.png" alt="El emblema de Omega: la letra omega" width="400" height="400" loading="lazy"></div><h3 class="t-card">Omega, el modelo más capaz</h3><p>9 mil millones de parámetros. Código con Aleph Code y problemas largos.</p><dl class="ficha"><div><dt>Velocidad</dt><dd>Pausada y profunda</dd></div><div><dt>Tamaño</dt><dd>5,4 GB</dd></div></dl></article>
       </div>
     </div>
   </section>
@@ -270,8 +292,14 @@
         <div class="span-5 stack-4">
           <h2 id="anuncio-h">El anuncio de Nulls 1.0</h2>
           <p>Treinta segundos con los cuatro modelos, Nulls Equipo, la voz, los dibujos y el navegador al costado.</p>
+          <dl class="stats anuncio__datos">
+            <div><dt>modelos propios</dt><dd class="t-stat">4</dd></div>
+            <div><dt>idiomas que habla</dt><dd class="t-stat">10</dd></div>
+            <div><dt>por cada dibujo</dt><dd class="t-stat">59 s</dd></div>
+            <div><dt>gratis para empezar</dt><dd class="t-stat">1 mes</dd></div>
+          </dl>
         </div>
-        <!-- CLIENT FILE anuncio: media/anuncio-nulls-1-0.mp4 (720x1280, H.264, 30 s) y media/anuncio-portada.jpg (su portada) -->
+        <!-- CLIENT FILE anuncio: media/anuncio-nulls-1-0.mp4 (1080x1920, H.264 alta calidad, 30 s) y media/anuncio-portada.jpg (su portada) -->
         <figure class="frame span-6 start-7">
           <video class="frame__img" controls playsinline preload="metadata" poster="media/anuncio-portada.jpg" aria-label="El anuncio de Nulls 1.0">
             <source src="media/anuncio-nulls-1-0.mp4" type="video/mp4">
@@ -357,6 +385,12 @@
           </div>
         </article>
       </div>
+      <ul class="extras" aria-label="Más funciones de Nulls">
+        <li><b>Lee tus archivos</b><span>Resume PDF y mira fotos</span></li>
+        <li><b>Modo código</b><span>Con panel para ver el resultado</span></li>
+        <li><b>Wikipedia</b><span>Busca y cita la fuente</span></li>
+        <li><b>Tu música</b><span>Suena dentro de la app</span></li>
+      </ul>
     </div>
   </section>
 
@@ -386,12 +420,21 @@
     </div>
   </section>
 
-  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
+  <section class="section" id="preguntas" style="--hm: 2" aria-labelledby="preguntas-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-4">
           <h2 id="preguntas-h">Preguntas sobre Nulls</h2>
           <p class="muted">Lo que conviene saber antes de descargar.</p>
+          <div class="requisitos">
+            <h3>Lo que necesita tu PC</h3>
+            <ul class="checks">
+              <li>Windows 10 u 11 de 64 bits</li>
+              <li>Unos 600 MB libres en el disco</li>
+              <li>Conexión a internet</li>
+              <li>Una cuenta de Nulls, gratis</li>
+            </ul>
+          </div>
           <p><a class="link" href="#instalar">Ver cómo se instala</a></p>
         </div>
         <div class="faq span-6 start-7">
@@ -400,6 +443,8 @@
           <div class="faq__item"><h3>¿Nulls funciona sin internet?</h3><p>No. Nulls responde desde su servidor, así que necesitas estar conectado.</p></div>
           <div class="faq__item"><h3>¿Por qué Windows no reconoce Nulls?</h3><p>Porque el instalador aún no lleva firma de editor. Toca «Más información» y «Ejecutar de todas formas».</p></div>
           <div class="faq__item"><h3>¿Hay Nulls para Mac o celular?</h3><p>Por ahora no: Nulls 1.0 es solo para Windows.</p></div>
+          <div class="faq__item"><h3>¿Nulls dibuja imágenes de verdad?</h3><p>Sí. Empieza tu mensaje con «dibuja» y la imagen sale en la conversación en un minuto.</p></div>
+          <div class="faq__item"><h3>¿Puedo usar Nulls con mis amigos?</h3><p>Sí. Crea un equipo, pasa su código y conversen con Nulls entre varios.</p></div>
           <div class="faq__item"><h3>¿El código de Nulls es abierto?</h3><p>No. La app es gratis para descargar, pero su código no se publica.</p></div>
         </div>
       </div>
